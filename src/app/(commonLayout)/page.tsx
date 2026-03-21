@@ -1,22 +1,18 @@
-import { authClient } from '@/lib/auth-client'
-import { cookies } from 'next/headers'
-import React from 'react'
+import { userService } from "@/services/user.service";
 
-const HomePage = async() => {
+const HomePage = async () => {
+  const { data, error } = await userService.getSession();
 
-  const cookieStore = await cookies()
-  console.log("cookie", cookieStore)
+  if (error) {
+    return <div>{error}</div>;
+  }
 
-
-  const  res = await fetch("http://localhost:5000/api/auth/get-session",{
-    headers: {
-      cookie: cookieStore.toString()
-    }
-  })
-  console.log(await res.json())
   return (
-    <div>Home page</div>
-  )
-}
+    <div>
+      <h1>Home Page</h1>
+      <p>Welcome, {data?.user?.name || "User"} 👋</p>
+    </div>
+  );
+};
 
-export default HomePage
+export default HomePage;
