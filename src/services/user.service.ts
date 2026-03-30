@@ -1,12 +1,14 @@
-import { error } from "console";
+import { env } from "@/env";
 import { cookies } from "next/headers";
+
+const API_URL = env.AUTH_URL; 
 
 export const userService = {
   getSession: async () => {
     try {
       const cookieStore = await cookies();
 
-      const res = await fetch("http://localhost:5000/api/auth/get-session", {
+      const res = await fetch(`${API_URL}/get-session`, {
         headers: {
           cookie: cookieStore.toString(),
         },
@@ -18,12 +20,10 @@ export const userService = {
       }
 
       const session = await res.json();
-      console.log(session);
-
-      return {data: session, error:null};
-    } catch (error) {
-      console.error("Failed to get session:", error);
-      return null;
+      return { data: session, error: null };
+    } catch (err) {
+      console.error("Failed to get session:", err);
+      return { data: null, error: "Failed to get session" };
     }
   },
 };

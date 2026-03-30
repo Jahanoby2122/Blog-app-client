@@ -1,17 +1,22 @@
+import BlogCard from "@/components/module/homepage/BlogCard";
+import { blogService } from "@/services/blog.service";
 import { userService } from "@/services/user.service";
+import { BlogPost } from "@/types";
 
 const HomePage = async () => {
-  const { data, error } = await userService.getSession();
 
-  if (error) {
-    return <div>{error}</div>;
-  }
+  const {data}= await blogService.getBlogPost()
+  console.log(data)
+
+
+
 
   return (
-    <div>
-      <h1>Home Page</h1>
-      <p>Welcome, {data?.user?.name || "User"} 👋</p>
-    </div>
+   <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 max-w-7xl mx-auto gap-1">
+  {data?.data?.map((post: BlogPost) => (
+    <BlogCard key={post.id} post={post} />
+  ))}
+</div>
   );
 };
 

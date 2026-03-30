@@ -1,4 +1,4 @@
-import { Route, Routes } from "@/types/routes.type";
+import {  Routes } from "@/types/routes.type";
 
 export const  userRoutes:Routes =   [
     {

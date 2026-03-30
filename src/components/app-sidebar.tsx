@@ -17,7 +17,8 @@ import {
 import Link from "next/link"
 import { adminRoutes } from "@/routes/adminRoutes"
 import { userRoutes } from "@/routes/userRoutes"
-import { route } from "@/types"
+import { Route } from "@/types/routes.type"
+
 
 // This is sample data.
 const data = {
@@ -30,7 +31,7 @@ export function AppSidebar(
 
     console.log(user.role)
 
-let routes: route = []
+let routes: Route[] = []
 switch(user.role){
   case "admin":
     routes = adminRoutes

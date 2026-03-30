@@ -1,0 +1,47 @@
+import { NextRequest, NextResponse } from "next/server"
+import { userService } from "./services/user.service"
+import { Roles } from "./constans/roles";
+import { url } from "inspector";
+import { redirect } from "next/dist/server/api-utils";
+
+export const proxy = async(request: NextRequest)=>{
+
+    const pathName = request.nextUrl.pathname
+
+    let isAuthenticated = false;
+    let isAdmin = false;
+
+    const {data}= await userService.getSession()
+    console.log(data)
+
+    if(data){
+        isAuthenticated= true
+        isAdmin= data.user.role=== Roles.Admin
+
+    }
+
+   if (!isAuthenticated) {
+        return NextResponse.redirect(new URL("/login", request.url));
+    }
+
+    if(isAdmin && pathName.startsWith("/dashboard")){
+        return NextResponse.redirect(new URL("/admin-dashboard", request.url))
+
+    }
+    if(!isAdmin && pathName.startsWith("/admin-dashboard")){
+        return NextResponse.redirect(new URL("/dashboard", request.url))
+
+    }
+
+    console.log(pathName)
+
+
+    return NextResponse.next()
+
+}
+
+export const config = {
+
+    matcher: ["/dashboard","/dashboard/:path*", "/admin-dashboard", "/admin-dashboard/:path*"]
+    
+}

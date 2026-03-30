@@ -105,17 +105,12 @@ const Navbar = ({
             </div>
           </div>
           <div className="flex gap-2 items-center">
-            {/* ModeToggle moved outside Link to fix nested button error */}
             <ModeToggle />
             <Link href={auth.login.url}>
-              <Button variant="outline">
-                {auth.login.title}
-              </Button>
+              <Button variant="outline">{auth.login.title}</Button>
             </Link>
             <Link href={auth.signup.url}>
-              <Button>
-                {auth.signup.title}
-              </Button>
+              <Button>{auth.signup.title}</Button>
             </Link>
           </div>
         </nav>
@@ -123,7 +118,6 @@ const Navbar = ({
         {/* Mobile Menu */}
         <div className="block lg:hidden">
           <div className="flex items-center justify-between">
-            {/* Logo */}
             <Link href={logo.url} className="flex items-center gap-2">
               <img
                 src={logo.src}
@@ -131,10 +125,12 @@ const Navbar = ({
                 alt={logo.alt}
               />
             </Link>
+
             <Sheet>
               <SheetTrigger render={<Button variant="outline" size="icon" />}>
                 <Menu className="size-4" />
               </SheetTrigger>
+
               <SheetContent className="overflow-y-auto">
                 <SheetHeader>
                   <SheetTitle>
@@ -147,12 +143,10 @@ const Navbar = ({
                     </Link>
                   </SheetTitle>
                 </SheetHeader>
+
                 <div className="flex flex-col gap-6 p-4">
-                  <Accordion
-                    type="single"
-                    collapsible
-                    className="flex w-full flex-col gap-4"
-                  >
+                  {/* FIXED HERE: removed type="single" and collapsible */}
+                  <Accordion className="flex w-full flex-col gap-4">
                     {menu.map((item) => renderMobileMenuItem(item))}
                   </Accordion>
 
@@ -201,6 +195,19 @@ const renderMobileMenuItem = (item: MenuItem) => {
         <AccordionTrigger className="text-md py-0 font-semibold hover:no-underline">
           {item.title}
         </AccordionTrigger>
+        <AccordionContent>
+          <div className="mt-2 flex flex-col gap-2 pl-4">
+            {item.items.map((subItem) => (
+              <Link
+                key={subItem.title}
+                href={subItem.url}
+                className="text-sm text-muted-foreground hover:text-foreground"
+              >
+                {subItem.title}
+              </Link>
+            ))}
+          </div>
+        </AccordionContent>
       </AccordionItem>
     );
   }
