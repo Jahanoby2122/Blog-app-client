@@ -1,12 +1,59 @@
 import { env } from "@/env"
+import { object } from "zod"
 
 const API_URL = env.API_URL
 
+interface serviceOptions {
+  cache?: RequestCache
+  revalidate?: number 
+}
+
+interface getBlogParams {
+    isFeatured?: boolean
+    search?: string
+}
+
 export const blogService= {
-    getBlogPost: async()=>{
+    getBlogPost: async (params?: getBlogParams, options?: serviceOptions) => {
 
        try{
-         const res = await fetch(`${API_URL}/posts`, { cache: "no-store" })
+
+        const url = new URL(`${API_URL}/posts`)
+
+
+
+     
+
+        if(params){
+          
+          Object.entries(params).forEach(([key, value]) => {
+            if(value !== undefined){
+              url.searchParams.append(key, value)
+            }
+
+          });
+        }
+
+
+
+        const config: RequestInit ={}
+
+        if(options?.cache){
+          config.cache = options.cache
+
+        }
+
+        if(options?.revalidate ){
+          config.next = { revalidate: options.revalidate }
+
+        }
+
+
+        console.log(url.toString())
+
+
+
+         const res = await fetch(url.toString() , config)
          const data = await res.json()
          return {data, error: null}
 
@@ -16,6 +63,20 @@ export const blogService= {
        }
        
 
+    },
+    getBlogPostById: async (id: string) => {
+      try{
+        const url = `${API_URL}/posts/${id}`
+        const res = await fetch(url)
+        const data = await res.json()
+        return {data, error: null}
+
+      }
+      catch(eror){
+        console.error(`Failed to fetch blog post with id ${id}:`, eror);
+        return { data: null, error: `Failed to fetch blog post with id ${id}` };
+
+      }
     }
 
 }

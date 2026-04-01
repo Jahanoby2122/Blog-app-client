@@ -9,8 +9,8 @@ interface BlogCardProps {
 
 const BlogCard = ({ post }: BlogCardProps) => {
   return (
-    <div className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-      <div className="relative h-56 w-full overflow-hidden bg-gray-100">
+    <div className="group overflow-hidden rounded-2xl border border-gray-200 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+      <div className="relative h-56 w-full overflow-hidden ">
         {post.thumbnail ? (
           <Image
             src={post.thumbnail}
@@ -19,7 +19,7 @@ const BlogCard = ({ post }: BlogCardProps) => {
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200 text-sm font-medium text-gray-500">
+          <div className="flex h-full w-full items-center justify-center  text-sm font-medium ">
             No Thumbnail
           </div>
         )}

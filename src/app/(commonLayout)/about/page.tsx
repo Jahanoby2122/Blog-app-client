@@ -1,16 +1,31 @@
-import { error } from 'console'
-import React from 'react'
+"use client";
 
+import { getBlogsActions } from "@/actions/blog.action";
+import React, { useEffect, useState } from "react";
 
+const AboutPage = () => {
+  const [data, setData] = useState<any>(null);
+  const [error, setError] = useState<string | null>(null);
 
-export const dynamic = "force-dynamic"
-const AboutPage = async() => {
-  await new Promise((resolve)=> setTimeout(resolve, 1000))
+  useEffect(() => {
+    const fetchBlogs = async () => {
+      const { data, error } = await getBlogsActions();
+      setData(data);
+      setError(error);
+    };
 
+    fetchBlogs();
+  }, []);
+
+  console.log(data);
 
   return (
-    <div>AboutPage</div>
-  )
-}
+    <div>
+      <h1>AboutPage</h1>
 
-export default AboutPage
+    
+    </div>
+  );
+};
+
+export default AboutPage;
