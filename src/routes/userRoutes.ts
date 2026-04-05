@@ -5,8 +5,8 @@ export const  userRoutes:Routes =   [
       title: "dashboard",
       items: [
        { 
-        title: "/user",
-        url: "/user"
+        title: "create-blog",
+        url: "/dashboard/create-blog"
       }
       ]
      

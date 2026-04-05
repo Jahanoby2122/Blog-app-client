@@ -5,78 +5,81 @@ const API_URL = env.API_URL
 
 interface serviceOptions {
   cache?: RequestCache
-  revalidate?: number 
+  revalidate?: number
 }
 
 interface getBlogParams {
-    isFeatured?: boolean
-    search?: string
+  isFeatured?: boolean
+  search?: string
 }
 
-export const blogService= {
-    getBlogPost: async (params?: getBlogParams, options?: serviceOptions) => {
+export const blogService = {
+  getBlogPost: async (params?: getBlogParams, options?: serviceOptions) => {
 
-       try{
+    try {
 
-        const url = new URL(`${API_URL}/posts`)
-
-
-
-     
-
-        if(params){
-          
-          Object.entries(params).forEach(([key, value]) => {
-            if(value !== undefined){
-              url.searchParams.append(key, value)
-            }
-
-          });
-        }
+      const url = new URL(`${API_URL}/posts`)
 
 
 
-        const config: RequestInit ={}
-
-        if(options?.cache){
-          config.cache = options.cache
-
-        }
-
-        if(options?.revalidate ){
-          config.next = { revalidate: options.revalidate }
-
-        }
 
 
-        console.log(url.toString())
+      if (params) {
+
+        Object.entries(params).forEach(([key, value]) => {
+          if (value !== undefined) {
+            url.searchParams.append(key, value)
+          }
+
+        });
+      }
 
 
 
-         const res = await fetch(url.toString() , config)
-         const data = await res.json()
-         return {data, error: null}
+      const config: RequestInit = {}
 
-       }catch(error){
-        console.error("Failed to fetch blog posts:", error);
-        return { data: null, error: "Failed to fetch blog posts" };
-       }
-       
-
-    },
-    getBlogPostById: async (id: string) => {
-      try{
-        const url = `${API_URL}/posts/${id}`
-        const res = await fetch(url)
-        const data = await res.json()
-        return {data, error: null}
+      if (options?.cache) {
+        config.cache = options.cache
 
       }
-      catch(eror){
-        console.error(`Failed to fetch blog post with id ${id}:`, eror);
-        return { data: null, error: `Failed to fetch blog post with id ${id}` };
+
+      if (options?.revalidate) {
+        config.next = { revalidate: options.revalidate }
 
       }
+
+
+      console.log(url.toString())
+
+
+      config.next = { ...config.next, tags: ["blog-posts"] }
+
+
+
+      const res = await fetch(url.toString(), config)
+      const data = await res.json()
+      return { data, error: null }
+
+    } catch (error) {
+      console.error("Failed to fetch blog posts:", error);
+      return { data: null, error: "Failed to fetch blog posts" };
     }
+
+
+  },
+  getBlogPostById: async (id: string) => {
+    try {
+      const url = `${API_URL}/posts/${id}`
+      const res = await fetch(url)
+      const data = await res.json()
+      return { data, error: null }
+
+    }
+    catch (eror) {
+      console.error(`Failed to fetch blog post with id ${id}:`, eror);
+      return { data: null, error: `Failed to fetch blog post with id ${id}` };
+
+    }
+  }
 
 }

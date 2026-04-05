@@ -13,46 +13,34 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar"
+import { Roles } from "@/constans/roles"
+import { userService } from "@/services/user.service"
 import React from "react"
-export default function DashboardLayout({admin,user}: {
+export default async function DashboardLayout({admin,user}: {
   children: React.ReactNode
    admin: React.ReactNode
     user: React.ReactNode }) {
 
 
 
-      const userInfo = {
-        role: "user"
-        
+      const data = await userService.getSession()
+      console.log("dashboard data", data)
+
+      if (data.error) {
+        throw new Error(data.error)
       }
 
+      const userInfo = data.data.user
 
 
   return (
     <SidebarProvider>
       <AppSidebar user={userInfo}/>
       <SidebarInset>
-        <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
-          <SidebarTrigger className="-ml-1" />
-          <Separator
-            orientation="vertical"
-            className="mr-2 data-[orientation=vertical]:h-4"
-          />
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbItem className="hidden md:block">
-                <BreadcrumbLink href="#">Build Your Application</BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator className="hidden md:block" />
-              <BreadcrumbItem>
-                <BreadcrumbPage>Data Fetching</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
-        </header>
+  
         {/* childrent */}
         <div className="flex flex-1 flex-col gap-4 p-4">
-          {userInfo.role==="admin"? admin: user}
+          {userInfo.role===Roles.admin ? admin : user}
         </div>
       </SidebarInset>
     </SidebarProvider>

@@ -25,6 +25,7 @@ import {
 } from "@/components/ui/sheet";
 import Link from "next/link";
 import { ModeToggle } from "./ModeToggle";
+import { userService } from "@/services/user.service";
 
 interface MenuItem {
   title: string;
@@ -89,13 +90,20 @@ const Navbar = ({
   className,
 }: Navbar1Props) => {
   return (
-    <section className={cn("py-4", className)}>
-      <div className="max-w-7xl mx-auto">
+    <section
+      className={cn(
+        "py-4 sticky top-0 z-50 border-b bg-white/80 backdrop-blur-md dark:bg-black/70 dark:border-white/10",
+        className
+      )}
+    >
+      <div className="max-w-7xl mx-auto px-4">
         {/* Desktop Menu */}
         <nav className="hidden items-center justify-between lg:flex">
           <div className="flex items-center gap-6">
             {/* Logo */}
-            <p>thisis a Logo</p>
+            <p className="text-xl font-bold text-blue-600 dark:text-blue-400">
+              thisis a Logo
+            </p>
             <div className="flex items-center">
               <NavigationMenu>
                 <NavigationMenuList>
@@ -131,7 +139,7 @@ const Navbar = ({
                 <Menu className="size-4" />
               </SheetTrigger>
 
-              <SheetContent className="overflow-y-auto">
+              <SheetContent className="overflow-y-auto bg-white dark:bg-black">
                 <SheetHeader>
                   <SheetTitle>
                     <Link href={logo.url} className="flex items-center gap-2">
@@ -145,7 +153,6 @@ const Navbar = ({
                 </SheetHeader>
 
                 <div className="flex flex-col gap-6 p-4">
-                  {/* FIXED HERE: removed type="single" and collapsible */}
                   <Accordion className="flex w-full flex-col gap-4">
                     {menu.map((item) => renderMobileMenuItem(item))}
                   </Accordion>
@@ -180,7 +187,7 @@ const renderMenuItem = (item: MenuItem) => {
     <NavigationMenuItem key={item.title}>
       <Link
         href={item.url}
-        className="group inline-flex h-10 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-muted"
+        className="group inline-flex h-10 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-blue-100 hover:text-blue-600 dark:text-slate-200 dark:hover:bg-white/10 dark:hover:text-blue-400"
       >
         {item.title}
       </Link>
@@ -192,7 +199,7 @@ const renderMobileMenuItem = (item: MenuItem) => {
   if (item.items) {
     return (
       <AccordionItem key={item.title} value={item.title} className="border-b-0">
-        <AccordionTrigger className="text-md py-0 font-semibold hover:no-underline">
+        <AccordionTrigger className="text-md py-0 font-semibold hover:no-underline text-slate-700 dark:text-slate-200">
           {item.title}
         </AccordionTrigger>
         <AccordionContent>
@@ -201,7 +208,7 @@ const renderMobileMenuItem = (item: MenuItem) => {
               <Link
                 key={subItem.title}
                 href={subItem.url}
-                className="text-sm text-muted-foreground hover:text-foreground"
+                className="text-sm text-muted-foreground hover:text-blue-600 dark:hover:text-blue-400"
               >
                 {subItem.title}
               </Link>
@@ -213,7 +220,11 @@ const renderMobileMenuItem = (item: MenuItem) => {
   }
 
   return (
-    <Link key={item.title} href={item.url} className="text-md font-semibold">
+    <Link
+      key={item.title}
+      href={item.url}
+      className="text-md font-semibold text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400"
+    >
       {item.title}
     </Link>
   );

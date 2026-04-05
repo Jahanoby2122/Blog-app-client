@@ -16,7 +16,7 @@ export const proxy = async(request: NextRequest)=>{
 
     if(data){
         isAuthenticated= true
-        isAdmin= data.user.role=== Roles.Admin
+        isAdmin= data.user.role=== Roles.admin
 
     }
 
