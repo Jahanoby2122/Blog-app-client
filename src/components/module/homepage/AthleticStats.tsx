@@ -2,6 +2,7 @@
 
 import React from "react";
 import CountUp from "react-countup";
+import { useInView } from "react-intersection-observer";
 import {
   RiCalendarEventFill,
   RiUserStarFill,
@@ -10,6 +11,34 @@ import {
   RiTeamFill,
 } from "react-icons/ri";
 import { Fade, Slide } from "react-awesome-reveal";
+
+const StatCounter = ({
+  end,
+  duration,
+}: {
+  end: number;
+  duration: number;
+}) => {
+  const { ref, inView } = useInView({
+    triggerOnce: false,
+    threshold: 0.5,
+  });
+
+  return (
+    <span ref={ref}>
+      {inView ? (
+        <CountUp
+          key={`count-${end}-${String(inView)}`}
+          start={0}
+          end={end}
+          duration={duration}
+        />
+      ) : (
+        0
+      )}
+    </span>
+  );
+};
 
 type StatItem = {
   icon: React.ReactElement;
@@ -74,8 +103,9 @@ const AthleticStats = () => {
     <section className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12">
       <div className="text-center">
         <Slide triggerOnce direction="left" delay={300} duration={1000}>
-          <h2 className="text-3xl md:text-4xl font-semibold md:font-bold text-slate-900 dark:text-slate-100 mb-2">
-            Why <span className="text-pink-600 dark:text-pink-400">Choose </span>
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-slate-100 mb-2">
+            Why{" "}
+            <span className="text-pink-600 dark:text-pink-400">Choose</span>{" "}
             Athletic Hub?
           </h2>
         </Slide>
@@ -92,8 +122,7 @@ const AthleticStats = () => {
           {statsData.map((stat, idx) => (
             <div
               key={idx}
-              className={`flex flex-col items-center justify-center py-6 px-6 rounded-xl space-y-2 border-2 ${stat.border} bg-white dark:bg-slate-900 hover:shadow-lg hover:-translate-y-1 duration-500 transform shadow min-w-[180px] min-h-[220px] w-full h-full relative overflow-hidden group`}
-              style={{ maxWidth: "270px", margin: "0 auto" }}
+              className={`flex flex-col items-center justify-center py-6 px-6 rounded-xl space-y-2 border-2 ${stat.border} bg-white dark:bg-slate-900 hover:shadow-lg hover:-translate-y-1 duration-500 transform shadow min-h-[220px] relative overflow-hidden group`}
             >
               <span
                 className={`absolute -top-8 -right-8 w-16 h-16 rounded-full opacity-70 ${stat.bg}`}
@@ -106,15 +135,7 @@ const AthleticStats = () => {
               </span>
 
               <h3 className={`z-10 text-2xl md:text-3xl font-bold ${stat.text}`}>
-                <CountUp
-                  start={0}
-                  end={stat.count}
-                  duration={stat.duration}
-                  scrollSpyOnce
-                >
-                  {({ countUpRef }) => <span ref={countUpRef} />}
-                </CountUp>
-                +
+                <StatCounter end={stat.count} duration={stat.duration} />+
               </h3>
 
               <p className="z-10 text-center text-slate-600 dark:text-slate-300">

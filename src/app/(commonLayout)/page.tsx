@@ -1,6 +1,7 @@
 import AthleticStats from "@/components/module/homepage/AthleticStats";
 import { Banner } from "@/components/module/homepage/Banner";
 import BlogCard from "@/components/module/homepage/BlogCard";
+import HowItWorks from "@/components/module/homepage/HowItWorks";
 import PopularSports from "@/components/module/homepage/PopularSports";
 import Sports from "@/components/module/homepage/Sports";
 import { blogService } from "@/services/blog.service";
@@ -34,6 +35,7 @@ const HomePage = async () => {
    <Sports></Sports>
    <PopularSports></PopularSports>
    <AthleticStats></AthleticStats>
+   <HowItWorks></HowItWorks>
 </div>
   );
 };
