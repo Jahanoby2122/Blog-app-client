@@ -1,4 +1,6 @@
 import { env } from "@/env"
+import { BlogData } from "@/types"
+import { cookies } from "next/headers"
 import { object } from "zod"
 
 const API_URL = env.API_URL
@@ -12,6 +14,7 @@ interface getBlogParams {
   isFeatured?: boolean
   search?: string
 }
+
 
 export const blogService = {
   getBlogPost: async (params?: getBlogParams, options?: serviceOptions) => {
@@ -80,6 +83,34 @@ export const blogService = {
       return { data: null, error: `Failed to fetch blog post with id ${id}` };
 
     }
+  },
+  createBlogPost: async (blogData: BlogData) => {
+    try {
+      const cookieStore = cookies()
+
+          const  res = await fetch(`${API_URL}/posts`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "cookie": (await cookieStore).toString()
+            },
+            body: JSON.stringify(blogData)
+          });
+
+          
+
+          const data = await res.json()
+
+          if(data.error){
+              return {data: null, error: {message: data.error || "Failed to create blog post"}};
+            }
+          return {data: data, error: null}
+
+    }catch(error){
+      return { success: false, error: "Failed to create blog post" };
+
+    }
+
   }
 
 }

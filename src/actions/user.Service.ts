@@ -1,9 +1,9 @@
-"use server"
+// "use server"
 
-import { userService } from "@/services/user.service"
+// import { userService } from "@/services/user.service"
 
 
-export const userServiceAction = async()=>{
-    const data = await userService.getSession()
-    return data
-}
+// export const userServiceAction = async()=>{
+//     const data = await userService.getSession()
+//     return data
+// }

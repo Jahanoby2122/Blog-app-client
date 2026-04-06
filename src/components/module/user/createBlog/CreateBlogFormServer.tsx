@@ -40,7 +40,9 @@ const CreateBlogFormServer = () => {
       }),
     });
 
-    console.log(res)
+
+
+
 
 
     if(res.ok){

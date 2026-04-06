@@ -1,4 +1,5 @@
 import CreateBlogFormServer from '@/components/module/user/createBlog/CreateBlogFormServer'
+import CreateBlogFromClient from '@/components/module/user/createBlog/CreateBlogFromClient'
 import { blogService } from '@/services/blog.service'
 import React from 'react'
 
@@ -12,7 +13,8 @@ const CreateBlog = async() => {
   return (
     <div className='grid grid-cols-4 gap-20'>
      <div>
-       <CreateBlogFormServer></CreateBlogFormServer>
+       {/* <CreateBlogFormServer></CreateBlogFormServer> */}
+       <CreateBlogFromClient></CreateBlogFromClient>
      </div>
     <div>
         {
