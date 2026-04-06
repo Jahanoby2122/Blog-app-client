@@ -4,6 +4,7 @@ import BlogCard from "@/components/module/homepage/BlogCard";
 import HowItWorks from "@/components/module/homepage/HowItWorks";
 import PopularSports from "@/components/module/homepage/PopularSports";
 import Sports from "@/components/module/homepage/Sports";
+import Testimonials from "@/components/module/homepage/Testimonials";
 import { blogService } from "@/services/blog.service";
 import { BlogPost } from "@/types";
 
@@ -36,6 +37,7 @@ const HomePage = async () => {
    <PopularSports></PopularSports>
    <AthleticStats></AthleticStats>
    <HowItWorks></HowItWorks>
+   <Testimonials></Testimonials>
 </div>
   );
 };
